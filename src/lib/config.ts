@@ -25,6 +25,8 @@ export interface SiteConfig {
     orcid?: string;
     github?: string;
     linkedin?: string;
+    researchgate?: string;
+    bluesky?: string;
     [key: string]: string | string[] | undefined;
   };
   features: {

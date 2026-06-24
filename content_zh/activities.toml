@@ -1,0 +1,31 @@
+type = "card"
+title = "动态"
+description = "近期学术活动、研究进展与交流动态。"
+
+[[items]]
+title = "参加第23届世界土壤学大会"
+subtitle = "江苏南京"
+date = "2026年6月7日至12日"
+image = "/activities/WSCC2026-nanjing.jpg"
+content = "以墙报形式展示研究成果，介绍在重金属污染土壤生态修复和土壤健康评价等领域的研究进展。"
+
+[[items]]
+title = "入职江苏省农业科学院农业资源与环境研究所"
+subtitle = "江苏省农业科学院"
+date = "2025年8月"
+image = "/activities/jaas-2025.jpg"
+content = "入选江苏省农业科学院“紫金人才”青年拔尖人才引进计划，加入农业资源与环境研究所土壤污染修复创新团队，开展受污染耕地安全利用与根际微生态健康相关研究。"
+
+[[items]]
+title = "获浙江大学土壤学博士学位"
+subtitle = "浙江大学环境与资源学院"
+date = "2025年6月"
+image = "/activities/zju-graduate.jpg"
+content = "完成土壤镉污染控制与修复相关课题研究，研究方向聚焦土壤调理剂对镉污染土壤根际微生态健康的影响与重构机制。"
+
+[[items]]
+title = "赴法国里昂中央理工学院开展合作交流"
+subtitle = "Graeme W. Nicol 教授团队"
+date = "博士期间"
+image = "/activities/lyon2024.jpg"
+content = "获批国家建设高水平大学公派研究生项目资助，赴法国里昂中央理工学院开展合作交流，围绕土壤微生物生态相关方向开展研究。"

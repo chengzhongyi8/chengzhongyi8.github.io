@@ -62,6 +62,13 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
 
     // Parse preview field (remove braces if present)
     const preview = tags.preview?.replace(/[{}]/g, '');
+
+    // Parse citation fields
+    const citationText = tags.citations?.replace(/[{}]/g, '').replace(/,/g, '').trim();
+    const citations = citationText ? Number(citationText) : undefined;
+    const citationSource = tags.citation_source?.replace(/[{}]/g, '');
+    const citationUpdated = tags.citation_updated?.replace(/[{}]/g, '');
+
     const title = parseBibTeXInline(tags.title || 'Untitled');
 
     // Create publication object
@@ -91,9 +98,12 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       description: cleanBibTeXString(tags.description || tags.note),
       selected,
       preview,
+      citations,
+      citationSource,
+      citationUpdated,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'citations', 'citation_source', 'citation_updated']),
     };
 
     // Clean up undefined fields

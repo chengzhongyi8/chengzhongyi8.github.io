@@ -1,0 +1,31 @@
+type = "card"
+title = "Activities"
+description = "Recent academic activities, research updates, and professional milestones."
+
+[[items]]
+title = "Attended the 23rd World Congress of Soil Science"
+subtitle = "Nanjing, China"
+date = "Jun. 7–12, 2026"
+image = "/activities/WSCC2026-nanjing.jpg"
+content = "Presented research progress in ecological remediation of heavy metal-contaminated soils and soil health assessment through poster presentations."
+
+[[items]]
+title = "Joined the Institute of Agricultural Resources and Environment, Jiangsu Academy of Agricultural Sciences"
+subtitle = "Jiangsu Academy of Agricultural Sciences, Nanjing, China"
+date = "Aug. 2025"
+image = "/activities/jaas-2025.jpg"
+content = "Selected for the JAAS Zijin Talent Program for Young Leading Talents and joined the Soil Pollution Remediation Innovation Team at the Institute of Agricultural Resources and Environment, focusing on the safe utilization of contaminated farmland and rhizosphere microbial health."
+
+[[items]]
+title = "Received Ph.D. in Soil Science from Zhejiang University"
+subtitle = "Zhejiang University, Hangzhou, China"
+date = "Jun. 2025"
+image = "/activities/zju-graduate.jpg"
+content = "Completed doctoral research on soil cadmium pollution control and remediation, with a focus on how soil amendments influence rhizosphere microbial health and functional reconstruction in cadmium-contaminated soils."
+
+[[items]]
+title = "Research visit to Graeme W. Nicol's group"
+subtitle = "École Centrale de Lyon, France"
+date = "During Ph.D."
+image = "/activities/lyon2024.jpg"
+content = "Supported by the China Scholarship Council program, I conducted a research visit at École Centrale de Lyon and worked on topics related to soil microbial ecology."

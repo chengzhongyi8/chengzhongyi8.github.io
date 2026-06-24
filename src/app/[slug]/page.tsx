@@ -52,11 +52,16 @@ function loadDynamicPageData(slug: string, locale?: string): DynamicPageLocaleDa
 
 export function generateStaticParams() {
   const config = getConfig();
-  return config.navigation
+
+  const slugs = config.navigation
     .filter((nav) => nav.type === 'page' && nav.target !== 'about')
-    .map((nav) => ({
-      slug: nav.target,
-    }));
+    .map((nav) => nav.target);
+
+  const extraSlugs = ['grants', 'activities'];
+
+  return Array.from(new Set([...slugs, ...extraSlugs])).map((slug) => ({
+    slug,
+  }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

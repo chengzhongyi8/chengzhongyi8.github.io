@@ -3,9 +3,10 @@ title = "About"
 
 [profile]
 research_interests = [
-  "Computational Physics",
-  "Mathematical Principles",
-  "Proof of Theorems"
+"Soil contamination control and remediation",
+"Soil microbial ecology (viral ecology)",
+"Synthetic microbial communities and functional exploration",
+"Metagenomics, metatranscriptomics, metaproteomics, and viromics"
 ]
 
 [[sections]]

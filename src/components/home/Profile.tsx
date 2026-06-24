@@ -11,9 +11,10 @@ import {
 } from '@heroicons/react/24/outline';
 import { MapPinIcon as MapPinSolidIcon, EnvelopeIcon as EnvelopeSolidIcon } from '@heroicons/react/24/solid';
 import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
-import { Github, Linkedin, Pin } from 'lucide-react';
+import { Pin } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
 import { useMessages } from '@/lib/i18n/useMessages';
+import { SiResearchgate, SiBluesky } from "react-icons/si";
 
 // Custom ORCID icon component
 const OrcidIcon = ({ className }: { className?: string }) => (
@@ -26,6 +27,7 @@ const OrcidIcon = ({ className }: { className?: string }) => (
         <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z" />
     </svg>
 );
+
 
 interface ProfileProps {
     author: SiteConfig['author'];
@@ -44,6 +46,30 @@ export default function Profile({ author, social, features, researchInterests }:
     const [showEmail, setShowEmail] = useState(false);
     const [isEmailPinned, setIsEmailPinned] = useState(false);
     const [lastClickedTooltip, setLastClickedTooltip] = useState<'email' | 'address' | null>(null);
+
+    const isZh = author.name.includes('程');
+
+    const addressCard = isZh
+        ? {
+            title: '联系地址',
+            lines: [
+                '土壤污染修复创新团队',
+                '江苏省农业科学院',
+                '农业资源与环境研究所',
+                '南京市玄武区钟灵街50号',
+                '210014，中国'
+            ],
+        }
+        : {
+            title: 'Address',
+            lines: [
+                'Soil Pollution Remediation Innovation Team',
+                'Institute of Agricultural Resources and Environment',
+                'Jiangsu Academy of Agricultural Sciences',
+                '50 Zhongling Street, Xuanwu District',
+                'Nanjing 210014, China'
+            ],
+        };
 
     // Check local storage for user's like status
     useEffect(() => {
@@ -92,15 +118,15 @@ export default function Profile({ author, social, features, researchInterests }:
             href: social.orcid,
             icon: OrcidIcon,
         }] : []),
-        ...(social.github ? [{
-            name: 'GitHub',
-            href: social.github,
-            icon: Github,
+        ...(social.researchgate ? [{
+            name: 'ResearchGate',
+            href: social.researchgate,
+            icon: SiResearchgate,
         }] : []),
-        ...(social.linkedin ? [{
-            name: 'LinkedIn',
-            href: social.linkedin,
-            icon: Linkedin,
+        ...(social.bluesky ? [{
+            name: 'Bluesky',
+            href: social.bluesky,
+            icon: SiBluesky,
         }] : []),
     ];
 
@@ -131,7 +157,7 @@ export default function Profile({ author, social, features, researchInterests }:
                 <p className="text-lg text-accent font-medium mb-1">
                     {author.title}
                 </p>
-                <p className="text-neutral-600 mb-2">
+                <p className="text-neutral-600 mb-2 whitespace-pre-line">
                     {author.institution}
                 </p>
             </div>
@@ -307,13 +333,41 @@ export default function Profile({ author, social, features, researchInterests }:
             {researchInterests && researchInterests.length > 0 && (
                 <div className="bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 mb-6 hover:shadow-lg transition-all duration-200 hover:scale-[1.02]">
                     <h3 className="font-semibold text-primary mb-3">{messages.profile.researchInterests}</h3>
-                    <div className="space-y-2 text-sm text-neutral-700 dark:text-neutral-500">
+                    <div className="space-y-2 text-sm leading-relaxed text-primary/75 dark:!text-primary/85">
                         {researchInterests.map((interest, index) => (
                             <div key={index}>{interest}</div>
                         ))}
                     </div>
                 </div>
             )}
+
+            {/* Address Card */}
+            <div className="bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 mb-6 hover:shadow-lg transition-all duration-200 hover:scale-[1.02]">
+                <h3 className="font-semibold text-primary mb-3">
+                    {addressCard.title}
+                </h3>
+                <div className="space-y-1 text-sm leading-relaxed text-primary/75 dark:!text-primary/85">
+                    {addressCard.lines.map((line) => (
+                        <div key={line}>{line}</div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Visitor Counter */}
+                <div className="mb-6 flex justify-center">
+                    <a
+                        href="https://hits.sh/chengzhongyi8.github.io/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-primary/45 dark:text-primary/45 hover:text-accent transition-colors"
+                    >
+                        <img
+                            src="https://hits.sh/chengzhongyi8.github.io.svg?label=visits&color=64748b&labelColor=0f172a"
+                            alt="Visitor count"
+                            className="h-4 opacity-60 hover:opacity-90 transition-opacity"
+                        />
+                    </a>
+                </div>
 
             {/* Like Button */}
             {features.enable_likes && (

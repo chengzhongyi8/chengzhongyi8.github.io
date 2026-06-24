@@ -58,7 +58,19 @@ export default function SelectedPublications({ publications, title, enableOnePag
                             ))}
                         </p>
                         <p className="text-sm text-neutral-600 dark:text-neutral-500 mb-2">
-                            {pub.journal || pub.conference}
+                            <span>{pub.journal || pub.conference}</span>
+                            {pub.volume && (
+                                <span>
+                                    {" "}· Vol. {pub.volume}
+                                    {pub.issue ? `(${pub.issue})` : ""}
+                                </span>
+                            )}
+                            {pub.pages && (
+                                <span>
+                                    {" "}· {pub.pages.length <= 6 ? `Article ${pub.pages}` : pub.pages}
+                                </span>
+                            )}
+                            {pub.year && <span>{" "}· {pub.year}</span>}
                         </p>
                         {pub.description && (
                             <p className="text-sm text-neutral-500 dark:text-neutral-500 line-clamp-2">

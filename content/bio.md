@@ -1,5 +1,6 @@
-I am a PhD student at the School of Science, University of Example, advised by [Prof. Advisor One](https://example.com) and [Dr. Advisor Two](https://example.com).
+I received my Ph.D. in Soil Science from Zhejiang University in June 2025, under the supervision of [Prof. Jiachun Shi](https://person.zju.edu.cn/0006208), [Prof. Yan He](https://person.zju.edu.cn/heyan), and [Prof. Laosheng Wu](https://profiles.ucr.edu/app/home/profile/laowu).
 
-Prior to this, I obtained a BSc degree with First Class Honours in Natural Science from the University of Example.
+In August 2025, I was selected for the JAAS Zijin Talent Program for Young Leading Talents and joined the Institute of Agricultural Resources and Environment, Jiangsu Academy of Agricultural Sciences, as an Assistant Researcher. I am currently a member of the Soil Pollution Remediation Innovation Team, led by [Prof. Yan Gao](https://newzhs.jaas.ac.cn/rcdw/zjml/yjy/art/2018/art_eda338e39ff94f17a3510f3abfdeb431.html).
 
-My current research focuses on investigating the mathematical principles of natural philosophy.
+My research focuses on microbiome-mediated mitigation of cadmium accumulation in crops grown on contaminated farmland. I study how root-associated core microbiota influence cadmium bioavailability, rhizosphere immobilization, nutrient acquisition, and crop adaptation. By combining soil analysis, multi-omics, microbial isolation, genome-scale metabolic modeling, and synthetic communities, my work aims to develop microbiome-based strategies for low-cadmium crop production and soil health restoration.
+

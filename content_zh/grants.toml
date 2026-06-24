@@ -1,0 +1,10 @@
+type = "card"
+title = "主持项目"
+description = "主持或参与的科研项目与人才计划。"
+
+[[items]]
+title = ""
+subtitle = ""
+date = ""
+content = ""
+

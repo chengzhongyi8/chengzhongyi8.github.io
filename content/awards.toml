@@ -3,25 +3,12 @@ title = "Awards"
 description = "Honors and awards I have received."
 
 [[items]]
-title = "Example Award"
-subtitle = "Organization"
-date = "2025"
-content = "Description of the award."
+title = "JAAS Zijin Talent Program for Young Leading Talents"
+subtitle = "Jiangsu Academy of Agricultural Sciences"
+date = "Aug. 2025"
 
 [[items]]
-title = "Example Award"
-subtitle = "Organization"
-date = "2024"
-content = "Description of the award."
+title = "Outstanding Graduate Student of Zhejiang University"
+subtitle = "Zhejiang University"
+date = "Jun. 2025"
 
-[[items]]
-title = "Example Award"
-subtitle = "Organization"
-date = "2023"
-content = "Description of the award."
-
-[[items]]
-title = "Example Award"
-subtitle = "Organization"
-date = "2022"
-content = "Description of the award."

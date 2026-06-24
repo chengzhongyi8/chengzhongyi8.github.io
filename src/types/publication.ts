@@ -53,6 +53,8 @@ export interface Publication {
   summary?: string;
   researchArea: ResearchArea;
   description?: string;
+  citationSource?: string;
+  citationUpdated?: string;
 }
 
 export type PublicationType =

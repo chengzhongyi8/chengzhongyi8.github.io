@@ -1,19 +1,21 @@
 [site]
-title = "刘嘉乐"
-description = "某某大学博士生个人主页。"
-last_updated = "2025年11月18日"
+title = "程中一"
+description = "程中一，江苏省农业科学院农业资源与环境研究所助理研究员，主要从事受污染耕地安全利用、土壤重金属污染控制与根际微生态健康研究。"
+last_updated = "2026年6月23日"
 
 [author]
-name = "刘嘉乐"
-title = "博士生"
-institution = "某某大学"
+name = "程中一"
+title = "博士，助理研究员"
+institution = "江苏省农业科学院农业资源与环境研究所"
 
 [social]
-location = "城市，国家"
-location_details = [
-  "理科楼 123 室，",
-  "大学路，城市，国家"
-]
+email = "zycheng@jaas.ac.cn"
+location = "南京，江苏，中国"
+location_details = ["江苏省南京市钟灵街50号"]
+google_scholar = "https://scholar.google.com/citations?user=j_Rx_SkAAAAJ&hl=en"
+orcid = "https://orcid.org/0000-0001-8029-3517"
+researchgate = "https://www.researchgate.net/profile/Zhongyi-Cheng-2?ev=hdr_xprf"
+bluesky = "https://bsky.app/profile/zycheng.bsky.social"
 
 [[navigation]]
 title = "关于我"
@@ -28,10 +30,10 @@ target = "publications"
 href = "/publications"
 
 [[navigation]]
-title = "教学"
+title = "项目"
 type = "page"
-target = "teaching"
-href = "/teaching"
+target = "grants"
+href = "/grants"
 
 [[navigation]]
 title = "奖项"
@@ -40,10 +42,10 @@ target = "awards"
 href = "/awards"
 
 [[navigation]]
-title = "服务"
+title = "动态"
 type = "page"
-target = "services"
-href = "/services"
+target = "activities"
+href = "/activities"
 
 [[navigation]]
 title = "简历"
