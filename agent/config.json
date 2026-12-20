@@ -6,6 +6,9 @@
   "site_url": "https://chengzhongyi8.github.io/",
   "user_agent": "AcademicHomepageAgent/1.0 (https://chengzhongyi8.github.io/; contact: zycheng@jaas.ac.cn)",
   "crossref_mailto": "zycheng@jaas.ac.cn",
+  "known_external_issues": [
+    "https://bsky.app/profile/zycheng.bsky.social"
+  ],
   "request_timeout_seconds": 30,
   "max_openalex_works": 200,
   "max_crossref_candidates": 5

@@ -20,6 +20,14 @@ URL_RE = re.compile(r"https?://[^\s\"'<>)}\]]+")
 ASSET_RE = re.compile(r"(?:image|images|preview)\s*=\s*[\"{]([^\"}]+)")
 
 
+def load_agent_config() -> dict[str, Any]:
+    path = ROOT / "agent" / "config.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 def load_toml(path: Path) -> dict[str, Any] | None:
     try:
         import tomllib  # type: ignore
@@ -137,6 +145,7 @@ def check_external_links(network: bool) -> tuple[list[str], list[str]]:
         return errors, warnings
     files = list((ROOT / "content").rglob("*")) + list((ROOT / "content_zh").rglob("*"))
     urls: set[str] = set()
+    known_external_issues = set(load_agent_config().get("known_external_issues", []))
     for path in files:
         if path.is_file() and path.suffix.lower() in {".bib", ".toml", ".md"}:
             urls.update(URL_RE.findall(path.read_text(encoding="utf-8", errors="ignore")))
@@ -150,7 +159,11 @@ def check_external_links(network: bool) -> tuple[list[str], list[str]]:
             if exc.code in {403, 405, 429}:
                 warnings.append(f"外部链接拒绝自动 HEAD 检查（{exc.code}）：{url}")
             elif exc.code >= 400:
-                errors.append(f"外部链接返回 {exc.code}：{url}")
+                message = f"外部链接返回 {exc.code}：{url}"
+                if url in known_external_issues:
+                    warnings.append(f"已知外部链接问题（未阻塞部署）：{message}")
+                else:
+                    errors.append(message)
         except Exception as exc:
             warnings.append(f"外部链接暂时无法验证：{url}（{exc}）")
     return errors, warnings
