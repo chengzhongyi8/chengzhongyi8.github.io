@@ -1,6 +1,6 @@
 # Academic Homepage Agent 使用说明
 
-本项目的 Academic Homepage Agent 运行在 GitHub Actions，不依赖本地电脑开机。它定期检查作者的 ORCID、OpenAlex 和 Crossref 记录，补充个人学术主页中的论文信息，并在通过自动质量检查后创建审计 Pull Request、自动合并，最终由现有 GitHub Pages 工作流部署。
+本项目的 Academic Homepage Agent 运行在 GitHub Actions，不依赖本地电脑开机。它定期检查作者的 ORCID、OpenAlex 和 Crossref 记录，补充个人学术主页中的论文信息，并在通过自动质量检查后直接提交到 `main`，最终由 GitHub Pages 工作流部署。
 
 ## 定时任务
 
@@ -23,7 +23,7 @@ OpenAlex ─┘                  ├─ DOI 合并与 Crossref 元数据补全
                                       │
                          npm run build + health_check.py
                                       │
-                             自动生成报告和 Pull Request
+                             自动生成报告并提交 main
                                       │
                              自动合并到 main
                                       │
@@ -77,19 +77,18 @@ python3 agent/health_check.py --network --report-path /tmp/academic-homepage-hea
 
 正式工作流在写入 PR 前会执行 `npm run build` 和完整自检。只要自检失败，就不会自动合并，也不会触发正式网站部署。
 
-## Pull Request 和部署
+## 自动提交和部署
 
 每次出现安全内容变化时，工作流会：
 
-1. 在自动化分支写入论文和报告；
-2. 创建 Pull Request 作为审计记录；
-3. 自动执行构建、内容一致性、资源和链接检查；
-4. 检查通过后自动合并到 `main`；
-5. 显式调用 `.github/workflows/deploy.yml`，重新构建 `out/` 并部署 GitHub Pages。
+1. 在临时工作区写入论文和报告；
+2. 自动执行构建、内容一致性、资源和链接检查；
+3. 检查通过后直接提交到 `main`；
+4. 显式调用 `.github/workflows/deploy.yml`，重新构建 `out/` 并部署 GitHub Pages。
 
-工作流会显式触发部署，是因为由 `GITHUB_TOKEN` 产生的合并事件不应依赖再次触发工作流的隐含行为。
+工作流会显式触发部署，是因为由 `GITHUB_TOKEN` 产生的提交不应依赖再次触发工作流的隐含行为。
 
-如果本次没有安全变更，工作流不会制造空 Pull Request，但会将同步报告和检查报告保存为 Actions artifact。
+如果本次没有安全变更，工作流不会产生空提交，但会将同步报告和检查报告保存为 Actions artifact。
 
 ## 后续 Codex 接入
 

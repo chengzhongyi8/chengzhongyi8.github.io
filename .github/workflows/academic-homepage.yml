@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
   actions: write
 
 concurrency:
@@ -99,31 +98,16 @@ jobs:
             ${{ runner.temp }}/instruction-report.md
           if-no-files-found: ignore
 
-      - name: Create audit Pull Request
-        id: pr
+      - name: Commit reviewed changes to main
         if: steps.report.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          base: main
-          branch: automation/academic-homepage-${{ github.run_id }}
-          delete-branch: true
-          title: "chore: update academic homepage metadata"
-          commit-message: "chore: update academic homepage metadata"
-          body: |
-            ## Academic Homepage Agent
-
-            This PR was generated automatically after the scheduled ORCID/OpenAlex/Crossref sync.
-
-            The agent completed a static build, BibTeX consistency checks, local asset checks, internal link checks, and external link checks before opening this PR. It will be merged automatically when those checks succeed.
-
-      - name: Auto-merge reviewed Pull Request
-        if: steps.pr.outputs.pull-request-number != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
         run: |
-          gh pr merge "$PR_NUMBER" --squash --delete-branch
+          git config user.name "academic-homepage-agent[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content content_zh agent/author_overrides.json reports/academic-homepage
+          git commit -m "chore: update academic homepage metadata"
+          git push origin HEAD:main
           gh workflow run deploy.yml --ref main
 
       - name: Explain no-change run

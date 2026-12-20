@@ -125,7 +125,7 @@ npm run build
 
 👉 **[点击阅读完整的部署指南](docs/deployment_cn.md)** （包含部署到 **GitHub Pages** 和 **Cloudflare Pages** 的详细教程）。
 
-👉 **[Academic Homepage Agent 自动维护说明](README_academic_homepage_agent_cn.md)**（包含论文同步、质量检查、自动 Pull Request 和自动部署流程）。
+👉 **[Academic Homepage Agent 自动维护说明](README_academic_homepage_agent_cn.md)**（包含论文同步、质量检查、自动提交和自动部署流程）。
 
 ## 📂 项目结构概览
 
