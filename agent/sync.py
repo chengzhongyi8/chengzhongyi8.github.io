@@ -216,6 +216,7 @@ class Candidate:
     issue: str = ""
     pages: str = ""
     authors: list[str] = field(default_factory=list)
+    citations: int | None = None
     source: set[str] = field(default_factory=set)
     url: str = ""
     confidence: str = "high"
@@ -229,6 +230,8 @@ class Candidate:
         for attr in ("year", "month", "day"):
             if getattr(self, attr) is None and getattr(other, attr) is not None:
                 setattr(self, attr, getattr(other, attr))
+        if self.citations is None and other.citations is not None:
+            self.citations = other.citations
         if len(other.authors) > len(self.authors):
             self.authors = other.authors
         self.warnings.extend(x for x in other.warnings if x not in self.warnings)
@@ -302,7 +305,12 @@ class Fetcher:
             doi = normalize_doi(work.get("doi", ""))
             authors = [clean((a.get("author") or {}).get("display_name")) for a in work.get("authorships", [])]
             authors = [a for a in authors if a]
-            candidates.append(Candidate(title=title, year=work.get("publication_year"), doi=doi, journal=clean(source.get("display_name")), volume=clean(biblio.get("volume")), issue=clean(biblio.get("issue")), pages=clean(biblio.get("first_page")) + (f"-{clean(biblio.get('last_page'))}" if biblio.get("last_page") else ""), authors=authors, source={"OpenAlex"}, url=f"https://doi.org/{doi}" if doi else clean(work.get("landing_page_url"))))
+            cited_by_count = work.get("cited_by_count")
+            try:
+                cited_by_count = int(cited_by_count) if cited_by_count is not None else None
+            except (TypeError, ValueError):
+                cited_by_count = None
+            candidates.append(Candidate(title=title, year=work.get("publication_year"), doi=doi, journal=clean(source.get("display_name")), volume=clean(biblio.get("volume")), issue=clean(biblio.get("issue")), pages=clean(biblio.get("first_page")) + (f"-{clean(biblio.get('last_page'))}" if biblio.get("last_page") else ""), authors=authors, citations=cited_by_count, source={"OpenAlex"}, url=f"https://doi.org/{doi}" if doi else clean(work.get("landing_page_url"))))
         return candidates
 
     def crossref(self, doi: str) -> Candidate | None:
@@ -395,6 +403,9 @@ def apply_candidate(entry: BibEntry, candidate: Candidate) -> list[str]:
         ("pages", candidate.pages, False),
         ("year", str(candidate.year) if candidate.year else "", False),
         ("month", str(candidate.month) if candidate.month else "", False),
+        ("citations", str(candidate.citations) if candidate.citations is not None else "", True),
+        ("citation_source", "OpenAlex" if candidate.citations is not None else "", True),
+        ("citation_updated", dt.date.today().isoformat() if candidate.citations is not None else "", True),
     ]
     for key, value, replace in fields:
         if not value:
@@ -441,6 +452,10 @@ def new_entry(candidate: Candidate, used: set[str], overrides: dict[str, Any]) -
     if doi:
         fields["doi"] = doi
         fields["url"] = candidate.url or f"https://doi.org/{doi}"
+    if candidate.citations is not None:
+        fields["citations"] = str(candidate.citations)
+        fields["citation_source"] = "OpenAlex"
+        fields["citation_updated"] = dt.date.today().isoformat()
     fields["keywords"] = ""
     if not override:
         fields["note"] = "Automatically discovered; author-role markers should be checked in agent/author_overrides.json"

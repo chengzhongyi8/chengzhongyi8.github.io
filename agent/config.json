@@ -11,5 +11,7 @@
   ],
   "request_timeout_seconds": 30,
   "max_openalex_works": 200,
-  "max_crossref_candidates": 5
+  "max_crossref_candidates": 5,
+  "max_citing_works_per_paper": 200,
+  "max_citation_map_markers": 150
 }

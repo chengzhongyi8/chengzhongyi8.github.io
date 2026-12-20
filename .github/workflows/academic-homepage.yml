@@ -49,6 +49,8 @@ jobs:
       - name: Synchronize publications
         run: |
           python agent/sync.py --apply --report-path "$RUNNER_TEMP/sync-report.md"
+          python agent/update_site_metadata.py
+          python agent/update_citation_map.py --output public/citation_map.html
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -105,7 +107,7 @@ jobs:
         run: |
           git config user.name "academic-homepage-agent[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content content_zh agent/author_overrides.json reports/academic-homepage
+          git add content content_zh public/citation_map.html agent/author_overrides.json reports/academic-homepage
           git commit -m "chore: update academic homepage metadata"
           git push origin HEAD:main
           gh workflow run deploy.yml --ref main

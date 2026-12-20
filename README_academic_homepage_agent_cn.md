@@ -35,6 +35,7 @@ OpenAlex ─┘                  ├─ DOI 合并与 Crossref 元数据补全
 - ORCID `0000-0001-8029-3517`：个人身份和作品发现的主要入口。
 - OpenAlex：交叉核对作者身份、标题、期刊和卷页信息。
 - Crossref：按 DOI 补充期刊、卷、期、页码/文章号和出版日期。
+- OpenAlex：同步每篇论文的 `cited_by_count`，并重建主页左侧的引用地图。
 - API 均为公开接口，默认不使用付费服务。
 
 ## 安全合并规则
@@ -53,8 +54,12 @@ OpenAlex ─┘                  ├─ DOI 合并与 Crossref 元数据补全
 - `agent/sync.py`：论文同步、去重、元数据补全和变更报告。
 - `agent/health_check.py`：BibTeX、TOML、资源、页面、内部链接和外部链接检查。
 - `agent/instruction.py`：后续 Codex/natural-language provider 的接口边界。
+- `agent/update_site_metadata.py`：更新中英文页脚的最近更新时间。
+- `agent/update_citation_map.py`：按 OpenAlex citing works 重建引用地图。
 - `reports/academic-homepage/`：随内容变更提交的审计报告。
 - `content/publications.bib`：网站实际使用的论文主数据文件。
+
+每周运行还会更新 `citations`、`citation_source` 和 `citation_updated` 字段，并同步 `public/citation_map.html`。引用地图使用 OpenAlex 的引用论文作者机构坐标生成，不需要付费地理编码 API。
 
 ## 本地运行
 

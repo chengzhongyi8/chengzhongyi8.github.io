@@ -169,13 +169,13 @@ export default function Profile({ author, social, features, researchInterests }:
                 </div>
                 <iframe
                     src="/citation_map.html"
-                    title="Google Scholar citation map"
+                    title="OpenAlex citation map"
                     className="w-full h-[320px] rounded-lg border-0 bg-white"
                     loading="lazy"
                     sandbox="allow-scripts allow-same-origin"
                 />
                 <p className="mt-2 text-xs text-primary/50 dark:text-primary/40">
-                    {isZh ? '引用你的论文的研究者全球分布（数据：Google Scholar）' : 'Researchers citing your work worldwide (Data: Google Scholar)'}
+                    {isZh ? '引用你的论文的研究机构全球分布（数据：OpenAlex）' : 'Institutions citing your work worldwide (Data: OpenAlex)'}
                 </p>
             </div>
 

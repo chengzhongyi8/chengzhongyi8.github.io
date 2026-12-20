@@ -96,6 +96,8 @@ def check_toml_and_routes() -> tuple[list[str], list[str]]:
 def check_assets() -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
+    if not (ROOT / "public" / "citation_map.html").exists():
+        errors.append("缺少引用地图：public/citation_map.html")
     paths = list((ROOT / "content").glob("*.toml")) + list((ROOT / "content_zh").glob("*.toml")) + [ROOT / "content" / "publications.bib"]
     for path in paths:
         text = path.read_text(encoding="utf-8")
