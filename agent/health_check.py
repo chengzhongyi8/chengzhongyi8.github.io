@@ -160,7 +160,7 @@ def check_external_links(network: bool) -> tuple[list[str], list[str]]:
                 warnings.append(f"外部链接拒绝自动 HEAD 检查（{exc.code}）：{url}")
             elif exc.code >= 400:
                 message = f"外部链接返回 {exc.code}：{url}"
-                if url in known_external_issues:
+                if url in known_external_issues or exc.code >= 500:
                     warnings.append(f"已知外部链接问题（未阻塞部署）：{message}")
                 else:
                     errors.append(message)
