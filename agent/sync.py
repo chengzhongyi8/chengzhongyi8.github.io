@@ -506,6 +506,9 @@ def synchronize(config: dict[str, Any], overrides: dict[str, Any], apply: bool, 
             continue
         if candidate.doi in existing_dois or candidate.normalized_title in existing_titles:
             continue
+        if "ORCID" not in candidate.source:
+            warnings.append(f"新论文 `{candidate.title}` 仅由 OpenAlex 发现，未得到 ORCID 身份确认，未自动收录。")
+            continue
         if not candidate.authors:
             warnings.append(f"新论文 `{candidate.title}` 缺少作者列表，未自动收录。")
             continue
