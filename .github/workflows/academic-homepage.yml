@@ -1,0 +1,131 @@
+name: Academic Homepage Agent
+
+on:
+  schedule:
+    # GitHub Actions uses UTC. 11:00 UTC = Sunday 19:00 Asia/Shanghai.
+    - cron: "0 11 * * 0"
+  workflow_dispatch:
+    inputs:
+      instruction:
+        description: "可选的自然语言维护指令；Codex provider 启用后生效"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: academic-homepage-agent
+  cancel-in-progress: false
+
+jobs:
+  sync-review-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Shanghai
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Record natural-language instruction
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.instruction != '' }}
+        env:
+          INSTRUCTION: ${{ github.event.inputs.instruction }}
+        run: |
+          python agent/instruction.py \
+            --instruction "$INSTRUCTION" \
+            --report-path "$RUNNER_TEMP/instruction-report.md"
+
+      - name: Synchronize publications
+        run: |
+          python agent/sync.py --apply --report-path "$RUNNER_TEMP/sync-report.md"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: |
+          npm run build
+          touch out/.nojekyll
+
+      - name: Run self-review checks
+        run: python agent/health_check.py --network --report-path "$RUNNER_TEMP/health-report.md"
+
+      - name: Assemble change report
+        id: report
+        run: |
+          if git diff --quiet -- content content_zh agent/author_overrides.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          report_date=$(date +%F)
+          report_path="reports/academic-homepage/${report_date}.md"
+          mkdir -p "$(dirname "$report_path")"
+          cat "$RUNNER_TEMP/sync-report.md" > "$report_path"
+          printf '\n\n' >> "$report_path"
+          cat "$RUNNER_TEMP/health-report.md" >> "$report_path"
+          if [ -f "$RUNNER_TEMP/instruction-report.md" ]; then
+            printf '\n\n' >> "$report_path"
+            cat "$RUNNER_TEMP/instruction-report.md" >> "$report_path"
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "report_path=$report_path" >> "$GITHUB_OUTPUT"
+
+      - name: Upload run reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academic-homepage-agent-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/sync-report.md
+            ${{ runner.temp }}/health-report.md
+            ${{ runner.temp }}/instruction-report.md
+          if-no-files-found: ignore
+
+      - name: Create audit Pull Request
+        id: pr
+        if: steps.report.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: main
+          branch: automation/academic-homepage-${{ github.run_id }}
+          delete-branch: true
+          title: "chore: update academic homepage metadata"
+          commit-message: "chore: update academic homepage metadata"
+          body: |
+            ## Academic Homepage Agent
+
+            This PR was generated automatically after the scheduled ORCID/OpenAlex/Crossref sync.
+
+            The agent completed a static build, BibTeX consistency checks, local asset checks, internal link checks, and external link checks before opening this PR. It will be merged automatically when those checks succeed.
+
+      - name: Auto-merge reviewed Pull Request
+        if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
+        run: |
+          gh pr merge "$PR_NUMBER" --squash --delete-branch
+          gh workflow run deploy.yml --ref main
+
+      - name: Explain no-change run
+        if: steps.report.outputs.changed != 'true'
+        run: echo "No safe content changes were found; reports were uploaded as workflow artifacts."
