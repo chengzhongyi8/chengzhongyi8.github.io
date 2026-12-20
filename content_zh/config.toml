@@ -1,7 +1,7 @@
 [site]
 title = "程中一"
 description = "程中一，江苏省农业科学院农业资源与环境研究所助理研究员，主要从事受污染耕地安全利用、土壤重金属污染控制与根际微生态健康研究。"
-last_updated = "2026年6月23日"
+last_updated = "2026年12月13日"
 
 [author]
 name = "程中一"
@@ -16,6 +16,7 @@ google_scholar = "https://scholar.google.com/citations?user=j_Rx_SkAAAAJ&hl=en"
 orcid = "https://orcid.org/0000-0001-8029-3517"
 researchgate = "https://www.researchgate.net/profile/Zhongyi-Cheng-2?ev=hdr_xprf"
 bluesky = "https://bsky.app/profile/zycheng.bsky.social"
+github = "https://github.com/chengzhongyi8"
 
 [[navigation]]
 title = "关于我"

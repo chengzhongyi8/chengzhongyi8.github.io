@@ -1,0 +1,12 @@
+{
+  "orcid": "0000-0001-8029-3517",
+  "author_names": ["Zhong-Yi Cheng", "Zhongyi Cheng", "程中一"],
+  "publications_file": "content/publications.bib",
+  "report_directory": "reports/academic-homepage",
+  "site_url": "https://chengzhongyi8.github.io/",
+  "user_agent": "AcademicHomepageAgent/1.0 (https://chengzhongyi8.github.io/; contact: zycheng@jaas.ac.cn)",
+  "crossref_mailto": "zycheng@jaas.ac.cn",
+  "request_timeout_seconds": 30,
+  "max_openalex_works": 200,
+  "max_crossref_candidates": 5
+}

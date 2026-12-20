@@ -56,16 +56,26 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                         transition={{ duration: 0.4, delay: 0.1 * index }}
                         className={`bg-white dark:bg-neutral-900 ${embedded ? "p-4" : "p-6"} rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-lg transition-all duration-200 hover:scale-[1.01]`}
                     >
-                        {(item as { image?: string }).image && (
-                            <div className="mb-5 mx-auto max-w-3xl overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800">
-                                <img
-                                    src={(item as { image?: string }).image}
-                                    alt={item.title}
-                                    loading="lazy"
-                                    className={`${embedded ? "max-h-48" : "max-h-64"} w-full object-cover transition-transform duration-500 hover:scale-105`}
-                                />
-                            </div>
-                        )}
+                        {(() => {
+                            const imgs = (item as { images?: string[] }).images?.filter(Boolean);
+                            const single = (item as { image?: string }).image;
+                            const gallery = imgs && imgs.length > 0 ? imgs : (single ? [single] : []);
+                            if (gallery.length === 0) return null;
+                            return (
+                                <div className={`${gallery.length > 1 ? 'grid grid-cols-1 sm:grid-cols-2' : ''} mb-5 mx-auto max-w-3xl gap-3 overflow-hidden rounded-lg`}>
+                                    {gallery.map((src, gi) => (
+                                        <div key={gi} className="overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800">
+                                            <img
+                                                src={src}
+                                                alt={`${item.title}${gallery.length > 1 ? ` ${gi + 1}` : ''}`}
+                                                loading="lazy"
+                                                className={`${embedded ? "max-h-48" : "max-h-64"} w-full object-cover transition-transform duration-500 hover:scale-105`}
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
+                            );
+                        })()}
 
                         <div className="flex justify-between items-start gap-4 mb-2">
                             <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary`}>{item.title}</h3>

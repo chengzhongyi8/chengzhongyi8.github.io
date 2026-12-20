@@ -8,14 +8,23 @@ import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 
 interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list';
+  type: 'markdown' | 'publications' | 'list' | 'research';
   title?: string;
+  description?: string;
   source?: string;
   filter?: string;
   limit?: number;
   content?: string;
   publications?: Publication[];
-  items?: NewsItem[];
+  items?: NewsItem[] | ResearchItem[];
+}
+
+interface ResearchItem {
+  title: string;
+  subtitle?: string;
+  content: string;
+  image?: string;
+  caption?: string;
 }
 
 interface NewsItem {
@@ -49,14 +58,30 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
         };
       }
       case 'list': {
-        const newsData = section.source ? getTomlContent<{ news: NewsItem[] }>(section.source, locale) : null;
-        return {
-          ...section,
-          items: newsData?.news || [],
-        };
-      }
-      default:
-        return section;
+  const newsData = section.source ? getTomlContent<{ news: NewsItem[] }>(section.source, locale) : null;
+  return {
+    ...section,
+    items: newsData?.news || [],
+  };
+}
+case 'research': {
+  const researchData = section.source
+    ? getTomlContent<{
+        title?: string;
+        description?: string;
+        items?: ResearchItem[];
+      }>(section.source, locale)
+    : null;
+
+  return {
+    ...section,
+    title: researchData?.title || section.title,
+    description: researchData?.description,
+    items: researchData?.items || [],
+  };
+}
+default:
+  return section;
     }
   });
 }

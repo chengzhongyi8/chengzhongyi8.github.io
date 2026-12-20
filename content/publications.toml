@@ -1,4 +1,4 @@
 type = "publication"
 title = "Publications and Manuscripts"
-description = "A collection of my research work."
+description = "# Co-first author    * Corresponding author"
 source = "publications.bib"

@@ -3,29 +3,50 @@ title = "Activities"
 description = "Recent academic activities, research updates, and professional milestones."
 
 [[items]]
+title = "Fifth Yangtze River Delta Academic Symposium on Green and Low-Carbon Development of Agriculture and Rural Areas"
+subtitle = "Yangtze River Delta, China"
+date = "Dec. 8–9, 2026"
+images = ["/activities/yangtze-delta-2026.jpg", "/activities/yangtze-delta-2026-presentation.jpg"]
+content = "Presented a talk titled “Conserved features and assembly patterns of the core root-associated microbiome in low-cadmium-accumulating wheat.”"
+
+[[items]]
+title = "2026 World Soil Day Academic Exchange and Science–Enterprise Matchmaking Meeting"
+subtitle = "Jiangsu Academy of Agricultural Sciences, Nanjing, China"
+date = "Dec. 5, 2026"
+images = ["/activities/soil-day-2026.png", "/activities/soil-day-2026-presentation.png"]
+content = "Presented a research progress report as an early-career researcher."
+
+[[items]]
+title = "Oral presentation at the 27th National Symposium on Environmental Microbiology (EM27)"
+subtitle = "Session 8: Environmental Viruses and Host Interactions"
+date = "Aug. 2026"
+images = ["/activities/em27-2026.jpg", "/activities/em27-2026b.jpg"]
+content = "Presented an oral talk on the dynamic succession of sulfur-cycling microorganisms in cadmium-contaminated soils and virus-mediated compensation and enhancement mechanisms."
+
+[[items]]
 title = "Attended the 23rd World Congress of Soil Science"
 subtitle = "Nanjing, China"
 date = "Jun. 7–12, 2026"
 image = "/activities/WSCC2026-nanjing.jpg"
-content = "Presented research progress in ecological remediation of heavy metal-contaminated soils and soil health assessment through poster presentations."
+content = "Presented research on the ecological remediation of heavy-metal-contaminated soils and soil health assessment through poster presentations."
 
 [[items]]
 title = "Joined the Institute of Agricultural Resources and Environment, Jiangsu Academy of Agricultural Sciences"
 subtitle = "Jiangsu Academy of Agricultural Sciences, Nanjing, China"
 date = "Aug. 2025"
 image = "/activities/jaas-2025.jpg"
-content = "Selected for the JAAS Zijin Talent Program for Young Leading Talents and joined the Soil Pollution Remediation Innovation Team at the Institute of Agricultural Resources and Environment, focusing on the safe utilization of contaminated farmland and rhizosphere microbial health."
+content = "I was selected for the JAAS Zijin Talent Program for Young Leading Talents and joined the Soil Pollution Remediation Innovation Team at the Institute of Agricultural Resources and Environment. My work focuses on the safe utilization of contaminated farmland and rhizosphere microbial health."
 
 [[items]]
-title = "Received Ph.D. in Soil Science from Zhejiang University"
+title = "Received a Ph.D. in Soil Science from Zhejiang University"
 subtitle = "Zhejiang University, Hangzhou, China"
 date = "Jun. 2025"
 image = "/activities/zju-graduate.jpg"
 content = "Completed doctoral research on soil cadmium pollution control and remediation, with a focus on how soil amendments influence rhizosphere microbial health and functional reconstruction in cadmium-contaminated soils."
 
 [[items]]
-title = "Research visit to Graeme W. Nicol's group"
+title = "Research visit to Prof. Graeme W. Nicol's group"
 subtitle = "École Centrale de Lyon, France"
 date = "During Ph.D."
 image = "/activities/lyon2024.jpg"
-content = "Supported by the China Scholarship Council program, I conducted a research visit at École Centrale de Lyon and worked on topics related to soil microbial ecology."
+content = "With support from the China Scholarship Council, I conducted a research visit with Prof. Graeme W. Nicol's group at École Centrale de Lyon, where I studied soil microbial ecology."

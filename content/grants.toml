@@ -1,10 +1,15 @@
 type = "card"
 title = "Projects"
-description = "Research Programs"
+description = "Research projects and funding."
 
 [[items]]
-title = ""
-subtitle = ""
-date = ""
-content = ""
+title = "Mechanistic Study on Metabolic Coupling of Core Functional Rhizosphere Microbiota and Enhanced Cadmium Immobilization in Low-Cd-Accumulating Wheat"
+subtitle = "Youth Fund, Natural Science Foundation of Jiangsu Province (SBK20260403064)"
+date = "Jul. 2026 - Jul. 2029"
+content = "Principal investigator. This project investigates the metabolic coupling among core functional microbiota in the rhizosphere of low-cadmium-accumulating wheat and the mechanisms by which these interactions enhance cadmium immobilization and reduce cadmium accumulation in crops."
 
+[[items]]
+title = "Mechanistic Study on the Assembly and Colonization of Conserved Core Root-Associated Microbiota and Their Roles in Root-Soil Cadmium Immobilization in Low-Cd-Accumulating Wheat"
+subtitle = "Young Scientists Fund, National Natural Science Foundation of China (NSFC, 42607036)"
+date = "Jan. 2027 - Dec. 2029"
+content = "Principal investigator. This project aims to elucidate how conserved core root-associated microbiota assemble and colonize the rhizosphere and root interior of low-cadmium-accumulating wheat, and to clarify their roles in root-soil cadmium immobilization and low-Cd grain production."

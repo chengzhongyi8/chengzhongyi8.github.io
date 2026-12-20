@@ -251,12 +251,13 @@ export default function PublicationsList({
                               <span
                                 className={cn(
                                   author.isHighlighted && "font-bold text-primary",
-                                  author.isCoAuthor &&
-                                    "underline underline-offset-4 decoration-neutral-400",
                                 )}
                               >
                                 {author.name}
                               </span>
+                              {author.isCoAuthor && (
+                                <sup className="ml-0.5 text-primary/70">#</sup>
+                              )}
                               {author.isCorresponding && (
                                 <sup className="ml-0.5 text-accent">*</sup>
                               )}

@@ -1,11 +1,11 @@
 [site]
-title = "Zhongyi Cheng"
-description = "Zhongyi Cheng is an Assistant Researcher at the Institute of Agricultural Resources and Environment, Jiangsu Academy of Agricultural Sciences. His research focuses on the safe utilization of contaminated farmland, soil heavy metal pollution control, and rhizosphere microbial ecology."
+title = "Zhong-Yi Cheng"
+description = "Zhong-Yi Cheng is an Assistant Researcher at the Institute of Agricultural Resources and Environment, Jiangsu Academy of Agricultural Sciences. His research focuses on the safe utilization of contaminated farmland, the control of heavy-metal pollution in soils, and rhizosphere microbial ecology."
 favicon = "/jaas_logo.svg"
-last_updated = "June 23, 2026"
+last_updated = "December 13, 2026"
 
 [author]
-name = "Zhongyi Cheng"
+name = "Zhong-Yi Cheng"
 title = "Ph.D., Assistant Researcher"
 institution = "Institute of Agricultural Resources and Environment\nJiangsu Academy of Agricultural Sciences (JAAS)"
 avatar = "/bio.jpg"
@@ -23,6 +23,7 @@ google_scholar = "https://scholar.google.com/citations?user=j_Rx_SkAAAAJ&hl=en"
 orcid = "https://orcid.org/0000-0001-8029-3517"
 researchgate = "https://www.researchgate.net/profile/Zhongyi-Cheng-2?ev=hdr_xprf"
 bluesky = "https://bsky.app/profile/zycheng.bsky.social"
+github = "https://github.com/chengzhongyi8"
 
 [features]
 # Show a like button on the about page

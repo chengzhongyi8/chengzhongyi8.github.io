@@ -4,8 +4,8 @@ title = "About"
 [profile]
 research_interests = [
 "Soil contamination control and remediation",
-"Soil microbial ecology (viral ecology)",
-"Synthetic microbial communities and functional exploration",
+"Soil microbial and viral ecology",
+"Synthetic microbial community construction and functional characterization",
 "Metagenomics, metatranscriptomics, metaproteomics, and viromics"
 ]
 
@@ -16,15 +16,7 @@ source = "bio.md"
 title = "About"
 
 [[sections]]
-id = "featured_publications"
-type = "publications"
-title = "Selected Publications"
-filter = "selected"
-limit = 5
-
-[[sections]]
-id = "news"
-type = "list"
-title = "News"
-source = "news.toml"
-
+id = "research"
+type = "research"
+title = "Research"
+source = "research.toml"

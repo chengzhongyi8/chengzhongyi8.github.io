@@ -1,5 +1,6 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import Profile from '@/components/home/Profile';
 import About from '@/components/home/About';
 import SelectedPublications from '@/components/home/SelectedPublications';
@@ -14,14 +15,23 @@ import { useLocaleStore } from '@/lib/stores/localeStore';
 
 interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list';
+  type: 'markdown' | 'publications' | 'list' | 'research';
   title?: string;
+  description?: string;
   source?: string;
   filter?: string;
   limit?: number;
   content?: string;
   publications?: Publication[];
-  items?: NewsItem[];
+  items?: NewsItem[] | ResearchItem[];
+}
+
+interface ResearchItem {
+  title: string;
+  subtitle?: string;
+  content: string;
+  image?: string;
+  caption?: string;
 }
 
 type PageData =
@@ -87,16 +97,87 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         enableOnePageMode={data.enableOnePageMode}
                       />
                     );
-                  case 'list':
-                    return (
-                      <News
-                        key={section.id}
-                        items={section.items || []}
-                        title={section.title}
-                      />
-                    );
-                  default:
-                    return null;
+                  
+case 'list':
+  return (
+    <News
+      key={section.id}
+      items={(section.items || []) as NewsItem[]}
+      title={section.title}
+    />
+  );
+
+case 'research': {
+  const researchItems = (section.items || []) as ResearchItem[];
+
+  return (
+    <motion.div
+      key={section.id}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.2 }}
+      className="space-y-6"
+    >
+      <div className="space-y-3">
+        {section.title && (
+          <h2 className="font-serif text-2xl font-normal text-primary">
+            {section.title}
+          </h2>
+        )}
+        {section.description && (
+          <p className="text-primary/75 dark:text-primary/80 leading-relaxed">
+            {section.description}
+          </p>
+        )}
+      </div>
+
+      <div className="space-y-8">
+        {researchItems.map((item) => (
+          <article
+            key={item.title}
+            className="group grid grid-cols-1 xl:grid-cols-[3fr_2fr] gap-0 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/40 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+          >
+            <div className="p-6 md:p-7 bg-neutral-100 dark:bg-neutral-800/80 border-b xl:border-b-0 xl:border-r border-neutral-200 dark:border-neutral-800">
+              <h3 className="text-xl font-semibold text-primary mb-2">
+                {item.title}
+              </h3>
+
+              {item.subtitle && (
+                <div className="text-sm font-medium text-accent mb-4">
+                  {item.subtitle}
+                </div>
+              )}
+
+              <p className="text-primary/75 dark:text-primary/80 leading-relaxed text-sm md:text-base">
+                {item.content}
+              </p>
+            </div>
+
+            {item.image && (
+              <figure className="relative bg-neutral-100 dark:bg-neutral-800">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full h-full min-h-64 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                />
+                {item.caption && (
+                  <figcaption className="px-4 py-2 text-xs text-primary/60 dark:text-primary/70 bg-background/90">
+                    {item.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+          </article>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+default:
+  return null;
+
                 }
               })}
               {page.type === 'publication' && (

@@ -3,6 +3,27 @@ title = "动态"
 description = "近期学术活动、研究进展与交流动态。"
 
 [[items]]
+title = "参加第五届长三角农业农村生态绿色低碳发展学术研讨会"
+subtitle = "浙江桐乡"
+date = "2026年12月8日至9日"
+images = ["/activities/yangtze-delta-2026.jpg", "/activities/yangtze-delta-2026-presentation.jpg"]
+content = "作题为“低镉累积小麦根系核心菌群保守特征与组装规律”的汇报。"
+
+[[items]]
+title = "参加江苏省农科院2026年世界土壤日学术交流暨科企对接会"
+subtitle = "江苏省农业科学院，南京"
+date = "2026年12月5日"
+images = ["/activities/soil-day-2026.png", "/activities/soil-day-2026-presentation.png"]
+content = "作为青年学者作研究进展汇报。"
+
+[[items]]
+title = "参加第二十七次全国环境微生物学学术研讨会（EM27）并作口头报告"
+subtitle = "分会八：环境病毒与宿主互作"
+date = "2026年8月"
+images = ["/activities/em27-2026.jpg", "/activities/em27-2026b.jpg"]
+content = "作口头报告，介绍镉污染土壤硫循环微生物动态演替及病毒补偿增效机制研究进展。"
+
+[[items]]
 title = "参加第23届世界土壤学大会"
 subtitle = "江苏南京"
 date = "2026年6月7日至12日"

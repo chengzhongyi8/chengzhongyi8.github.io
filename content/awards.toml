@@ -1,6 +1,6 @@
 type = "card"
 title = "Awards"
-description = "Honors and awards I have received."
+description = "Honors and awards."
 
 [[items]]
 title = "JAAS Zijin Talent Program for Young Leading Talents"
@@ -11,4 +11,3 @@ date = "Aug. 2025"
 title = "Outstanding Graduate Student of Zhejiang University"
 subtitle = "Zhejiang University"
 date = "Jun. 2025"
-

@@ -1,0 +1,15 @@
+type = "research"
+title = "Research"
+description = "My research develops microbiome-based strategies for the safe utilization of contaminated farmland. I focus on rhizosphere processes that regulate heavy-metal transformation, Cd immobilization, and low-Cd crop production."
+
+[[items]]
+title = "Root-associated microbiome assembly during the safe utilization of contaminated farmland"
+subtitle = "Keywords: Cd contamination, root-associated microbiome, soil health"
+content = "This research investigates how rhizosphere and endosphere microbiomes assemble and function across crop genotypes and changing soil conditions in Cd-contaminated farmland. It seeks to clarify how key microbial taxa may reduce Cd bioavailability, promote rhizosphere immobilization, and support the restoration of soil health."
+image = "/research/focus1.jpg"
+
+[[items]]
+title = "Virus-mediated metabolic compensation and host stress adaptation in Cd-contaminated rhizospheres"
+subtitle = "Keywords: soil viruses, functional compensation, metabolic adaptation"
+content = "This research examines relationships among rhizosphere viromes, functionally important microbes, and heavy-metal resistance traits during the safe utilization of Cd-contaminated soils. It investigates how virus-host interactions, putative auxiliary metabolic genes, and horizontal gene transfer may affect elemental cycling, Cd speciation, and microbial adaptation to Cd stress."
+image = "/research/focus2.jpg"

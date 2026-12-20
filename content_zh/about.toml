@@ -16,14 +16,8 @@ source = "bio.md"
 title = "关于我"
 
 [[sections]]
-id = "featured_publications"
-type = "publications"
-title = "精选论文"
-filter = "selected"
-limit = 5
+id = "research"
+type = "research"
+title = "研究内容"
+source = "research.toml"
 
-[[sections]]
-id = "news"
-type = "list"
-title = "近期"
-source = "news.toml"
