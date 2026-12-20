@@ -50,7 +50,7 @@ jobs:
         run: |
           python agent/sync.py --apply --report-path "$RUNNER_TEMP/sync-report.md"
           python agent/update_site_metadata.py
-          python agent/update_citation_map.py --output public/citation_map.html
+          python agent/update_citation_map.py --output public/citation_map.html | tee "$RUNNER_TEMP/citation-map-report.md"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -82,6 +82,8 @@ jobs:
           cat "$RUNNER_TEMP/sync-report.md" > "$report_path"
           printf '\n\n' >> "$report_path"
           cat "$RUNNER_TEMP/health-report.md" >> "$report_path"
+          printf '\n\n引用地图同步输出：\n\n' >> "$report_path"
+          cat "$RUNNER_TEMP/citation-map-report.md" >> "$report_path"
           if [ -f "$RUNNER_TEMP/instruction-report.md" ]; then
             printf '\n\n' >> "$report_path"
             cat "$RUNNER_TEMP/instruction-report.md" >> "$report_path"
@@ -97,6 +99,7 @@ jobs:
           path: |
             ${{ runner.temp }}/sync-report.md
             ${{ runner.temp }}/health-report.md
+            ${{ runner.temp }}/citation-map-report.md
             ${{ runner.temp }}/instruction-report.md
           if-no-files-found: ignore
 

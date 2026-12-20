@@ -80,18 +80,27 @@ def citation_institutions(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
                     if not institution_id or institution_id in seen_in_work:
                         continue
                     seen_in_work.add(institution_id)
-                    geo = institution.get("geo") or {}
-                    lat, lon = geo.get("latitude"), geo.get("longitude")
-                    if lat is None or lon is None:
-                        continue
                     record = counts.setdefault(institution_id, {
                         "name": institution.get("display_name") or institution_id,
-                        "lat": lat,
-                        "lon": lon,
+                        "lat": (institution.get("geo") or {}).get("latitude"),
+                        "lon": (institution.get("geo") or {}).get("longitude"),
+                        "id": institution_id,
                         "count": 0,
                     })
                     record["count"] += 1
     records = sorted(counts.values(), key=lambda item: (-item["count"], item["name"]))
+    unresolved = [record for record in records if record["lat"] is None or record["lon"] is None]
+    for record in unresolved[: int(config.get("max_institution_geocoding", 120))]:
+        institution_id = str(record.get("id", ""))
+        if not institution_id.startswith("http"):
+            institution_id = f"https://openalex.org/{institution_id}"
+        details = fetch(f"https://api.openalex.org/institutions/{urllib.parse.quote(institution_id, safe=':/')}", config)
+        geo = (details or {}).get("geo") or {}
+        if geo.get("latitude") is not None and geo.get("longitude") is not None:
+            record["lat"], record["lon"] = geo["latitude"], geo["longitude"]
+    records = [record for record in records if record["lat"] is not None and record["lon"] is not None]
+    for record in records:
+        record.pop("id", None)
     max_markers = int(config.get("max_citation_map_markers", 150))
     return records[:max_markers], len(citing_work_ids)
 
