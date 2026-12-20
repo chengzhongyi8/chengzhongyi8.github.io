@@ -1,0 +1,5 @@
+{
+  "description": "可按 DOI 或规范化标题为新论文指定完整作者字符串；已有 BibTeX 作者字段始终优先保留。",
+  "by_doi": {},
+  "by_title": {}
+}
