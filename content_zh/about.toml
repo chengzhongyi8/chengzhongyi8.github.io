@@ -13,7 +13,7 @@ research_interests = [
 id = "about"
 type = "markdown"
 source = "bio.md"
-title = "关于我"
+title = "关于我 · H-index 9"
 
 [[sections]]
 id = "research"

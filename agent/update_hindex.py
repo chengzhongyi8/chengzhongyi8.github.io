@@ -26,12 +26,11 @@ def fetch_h_index(orcid: str, timeout: int, user_agent: str) -> int:
 def update_title(path: Path, label: str, h_index: int) -> bool:
     text = path.read_text(encoding="utf-8")
     updated, count = re.subn(
-        r'(?m)^title = "[^"]*"$',
+        r'(?m)^title = "' + re.escape(label) + r'(?: · H-index \d+)?"$',
         f'title = "{label} · H-index {h_index}"',
         text,
-        count=1,
     )
-    if count != 1:
+    if count != 2:
         raise RuntimeError(f"未找到页面标题：{path}")
     if updated != text:
         path.write_text(updated, encoding="utf-8")
