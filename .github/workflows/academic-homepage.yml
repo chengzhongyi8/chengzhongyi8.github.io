@@ -49,6 +49,7 @@ jobs:
       - name: Synchronize publications
         run: |
           python agent/sync.py --apply --report-path "$RUNNER_TEMP/sync-report.md"
+          python agent/update_hindex.py | tee "$RUNNER_TEMP/hindex-report.md"
           python agent/update_site_metadata.py
           python agent/update_citation_map.py --output public/citation_map.html | tee "$RUNNER_TEMP/citation-map-report.md"
 
@@ -80,6 +81,8 @@ jobs:
           report_path="reports/academic-homepage/${report_date}.md"
           mkdir -p "$(dirname "$report_path")"
           cat "$RUNNER_TEMP/sync-report.md" > "$report_path"
+          printf '\n\nH-index 同步输出：\n\n' >> "$report_path"
+          cat "$RUNNER_TEMP/hindex-report.md" >> "$report_path"
           printf '\n\n' >> "$report_path"
           cat "$RUNNER_TEMP/health-report.md" >> "$report_path"
           printf '\n\n引用地图同步输出：\n\n' >> "$report_path"
@@ -98,6 +101,7 @@ jobs:
           name: academic-homepage-agent-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/sync-report.md
+            ${{ runner.temp }}/hindex-report.md
             ${{ runner.temp }}/health-report.md
             ${{ runner.temp }}/citation-map-report.md
             ${{ runner.temp }}/instruction-report.md
